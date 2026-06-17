@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>یک پیام ویژه</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #fff5f6;
+            color: #4a3b32;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            background-color: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(232, 141, 157, 0.15);
+            padding: 30px;
+            width: 90%;
+            max-width: 450px;
+            text-align: center;
+            position: relative;
+            border: 1px solid #fce4e7;
+        }
+
+        .step {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            color: #c24d67;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        p {
+            font-size: 1rem;
+            line-height: 1.7;
+            color: #66554b;
+            margin-bottom: 25px;
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: #a1887f;
+            background-color: #fdf1f2;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #f2cbd2;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            text-align: center;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"]:focus {
+            border-color: #e88d9d;
+        }
+
+        button {
+            background-color: #e88d9d;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            box-shadow: 0 4px 10px rgba(232, 141, 157, 0.3);
+        }
+
+        button:hover {
+            background-color: #c24d67;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        .quiz-btn {
+            display: block;
+            width: 100%;
+            background-color: #fff;
+            color: #55443c;
+            border: 2px solid #f2e2e4;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+            text-align: right;
+        }
+
+        .quiz-btn:hover {
+            background-color: #fdf1f2;
+            border-color: #e88d9d;
+            color: #c24d67;
+        }
+
+        .radar-box {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            background-color: #fdf1f2;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .radar-pulse {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(232, 141, 157, 0.4);
+            border-radius: 50%;
+            animation: pulse 1.5s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            100% { transform: scale(1.5); opacity: 0; }
+        }
+
+        .error-text {
+            color: #d32f2f;
+            font-weight: bold;
+            background-color: #ffebee;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ffcdd2;
+        }
+
+        .letter-content {
+            background-color: #fff0f2;
+            border: 1px dashed #e88d9d;
+            padding: 25px 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .poem-line {
+            margin: 6px 0;
+            font-weight: 600;
+            color: #b03a53;
+            font-style: italic;
+        }
+
+        .short-text {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 1px dashed #f2cbd2;
+            font-size: 0.95rem;
+            color: #55443c;
+            text-align: center;
+            line-height: 1.7;
+        }
+
+        .heart-icon {
+            color: #c24d67;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            display: inline-block;
+            animation: beat 0.8s infinite alternate;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.2); }
+        }
+
+        .error-msg {
+            color: #d32f2f;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        /* فال استایل جدید */
+        .fal-box {
+            background-color: #fff9fa;
+            border: 1px double #e88d9d;
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            display: none;
+            font-style: italic;
+            color: #795548;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- STEP 1: LOGIN -->
+        <div id="step1" class="step active">
+            <h2>ورود به این منطقه فقط برای یک نفر مجاز است!</h2>
+            <p>برای باز شدن قفل سایت، لطفاً رمز عبور را وارد کنید.</p>
+            <span class="hint">راهنمایی: رمزش قشنگ‌ترین اسم ۸ حرفیه که با «ام» شروع می‌شه و کلی حس خوب به من میده... (با حروف فارسی بنویس)</span>
+            <input type="text" id="passwordInput" placeholder="رمز عبور...">
+            <div id="passwordError" class="error-msg">رمز عبور اشتباه است! دوباره راهنمایی رو بخون 😉</div>
+            <button onclick="checkPassword()">ورود</button>
+        </div>
+
+        <!-- STEP 2: QUIZ -->
+        <div id="step2" class="step">
+            <h2>تست هوشِ ثانیه‌ای 🧠</h2>
+            <p>به نظرت کی این سایت رو با کلی فکر و ذوق برات درست کرده؟</p>
+            <button class="quiz-btn" onclick="nextStep(3)">۱. هکرهای بین‌المللی که به سیستم اسمارت‌فونت نفوذ کردن؟</button>
+            <button class="quiz-btn" onclick="nextStep(3)" style="border-color: #e88d9d; background-color: #fdf1f2;">۲. کسی که از قبل بهت فکر می‌کرد و این اواخر بهت پیام داد</button>
+            <button class="quiz-btn" onclick="nextStep(3)">۳. یک برنامه نویس حرفه ای ؟</button>
+        </div>
+
+        <!-- STEP 3: RADAR -->
+        <div id="step3" class="step">
+            <h2>در حال بررسی میزان نمک و جذابیتِ مخاطب... 🚨</h2>
+            <div class="radar-box">
+                <div class="radar-pulse"></div>
+                <span style="font-size: 1.5rem; z-index: 2;">🔍</span>
+            </div>
+            <p id="radarStatus">سیستم در حال آنالیزِ لبخند شماست... لطفاً چند ثانیه به صفحه نگاه کنید.</p>
+            <div id="radarResult" style="display:none;">
+                <p class="error-text">خطا! میزان جذابیت و انرژی مثبتِ ام‌البنین از حد مجاز سیستم فراتر رفته و دستگاه ارور داد! 💥</p>
+                <p>سیستم برای بازیابی سرورها نیاز به یک فال نیک دارد!</p>
+                <button onclick="nextStep(4)">گرفتن فال تفأل ➔</button>
+            </div>
+        </div>
+
+        <!-- STEP 4: FAL (NEW STEP) -->
+        <div id="step4" class="step">
+            <h2>دیوان حافظ دیجیتال 📜</h2>
+            <p>چشمانت را ببند، نیت کن و دیوان را باز کن...</p>
+            <button id="falBtn" onclick="openFal()">نیت کردم، فال را باز کن ✨</button>
+            
+            <div id="falContent" class="fal-box">
+                <p style="color:#b03a53; font-weight:bold; margin-bottom:5px;">«ای دل غمدیده حالت به شود دل بد مکن»</p>
+                <p style="color:#b03a53; font-weight:bold;">«وین سر شوریده بازآید به سامان غم مخور»</p>
+                <p style="font-size:0.85rem; margin-top:10px; color:#55443c; font-style:normal; border-top:1px dashed #f2cbd2; padding-top:10px;">
+                    <strong>تعبیر فال:</strong> مژده باد که روزهای انتظار و دوری رو به پایان است. به زودی خبری خوش، مسیر دلت را روشن خواهد کرد. به آن‌که به تو فکر می‌کند اعتماد کن...
+                </p>
+            </div>
+            <br><br>
+            <button id="goToLetterBtn" onclick="nextStep(5)" style="display:none;">مشاهده پیام نهایی ➔</button>
+        </div>
+
+        <!-- STEP 5: LETTER -->
+        <div id="step5" class="step">
+            <h2>صندوقچه اسرار 💌</h2>
+            <div class="letter-content">
+                <div class="poem-line">چه مبارک است روزی که به یاد تو سحر شد</div>
+                <div class="poem-line">دل با صفا برآمد، چو غمت ز سر بدر شد</div>
+                
+                <div class="short-text">
+                    یک ماه پیش بهترین تصمیمم این بود که برای اولین بار بهت پیام بدم.<br>
+                    ممنون که با حضور و هم‌صحبتیت، قشنگ‌ترین روزهای امسالم رو ساختی.
+                </div>
+            </div>
+            <span class="heart-icon">❤️</span>
+        </div>
+    </div>
+
+    <script>
+        function checkPassword() {
+            var input = document.getElementById("passwordInput").value.trim();
+            if (input === "ام البنین" || input === "ام‌البنین") {
+                document.getElementById("passwordError").style.display = "none";
+                nextStep(2);
+            } else {
+                document.getElementById("passwordError").style.display = "block";
+            }
+        }
+
+        function openFal() {
+            document.getElementById("falBtn").style.display = "none";
+            document.getElementById("falContent").style.display = "block";
+            setTimeout(function() {
+                document.getElementById("goToLetterBtn").style.display = "inline-block";
+            }, 1500);
+        }
+
+        function nextStep(stepNum) {
+            var steps = document.getElementsByClassName("step");
+            for (var i = 0; i < steps.length; i++) {
+                steps[i].classList.remove("active");
+            }
+            
+            document.getElementById("step" + stepNum).classList.add("active");
+
+            if (stepNum === 3) {
+                setTimeout(function() {
+                    document.getElementById("radarStatus").style.display = "none";
+                    document.getElementById("radarResult").style.display = "block";
+                }, 3000);
+            }
+        }
+    </script>
+</body>
+</html>
